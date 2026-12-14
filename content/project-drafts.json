@@ -1,0 +1,35 @@
+{
+  "notice": "INTERNAL DRAFTS ONLY. Verify exact names, URLs, relationship, contribution, technology, screenshots and publication permission before adding to lib/content.ts.",
+  "candidates": [
+    {
+      "name": "Enkipai Hill Hotel",
+      "candidateDomain": "Exact spelling and domain need confirmation",
+      "published": false,
+      "permissionConfirmed": false
+    },
+    {
+      "name": "Stainmasters",
+      "candidateDomain": "stainmasters.co.ke",
+      "published": false,
+      "permissionConfirmed": false
+    },
+    {
+      "name": "Digital Chances",
+      "candidateDomain": "digitalchances.co.ke",
+      "published": false,
+      "permissionConfirmed": false
+    },
+    {
+      "name": "Digital Media Hawkers",
+      "candidateDomain": "Exact .co.ke / .com domain needs confirmation",
+      "published": false,
+      "permissionConfirmed": false
+    },
+    {
+      "name": "Nestkey property platform",
+      "candidateDomain": "nestkey.co.ke",
+      "published": false,
+      "permissionConfirmed": false
+    }
+  ]
+}

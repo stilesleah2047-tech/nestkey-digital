@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateContact,buildEmail,createLimiter} from '../lib/contact.mjs';const good={name:'Test Person',email:'person@example.com',message:'Please help us improve our booking workflow.',service:'not-sure'};
+test('valid enquiry accepted',()=>assert.equal(validateContact(good).ok,true));
+test('optional fields default safely',()=>assert.equal(validateContact(good).data.organisation,''));
+test('invalid email rejected',()=>assert.equal(validateContact({...good,email:'broken'}).ok,false));
+test('header injection rejected',()=>assert.equal(validateContact({...good,email:'a@example.com\r\nBcc: other@example.com'}).ok,false));
+test('name line breaks rejected',()=>assert.equal(validateContact({...good,name:'Test\nName'}).ok,false));
+test('short description rejected',()=>assert.equal(validateContact({...good,message:'Hi'}).ok,false));
+test('overlong message rejected',()=>assert.equal(validateContact({...good,message:'a'.repeat(5001)}).ok,false));
+test('unknown service rejected',()=>assert.equal(validateContact({...good,service:'fake'}).ok,false));
+test('honeypot rejected',()=>assert.equal(validateContact({...good,website:'spam'}).ok,false));
+test('non-string input rejected',()=>assert.equal(validateContact({...good,name:23}).ok,false));
+test('malformed body rejected',()=>assert.equal(validateContact(null).ok,false));
+test('email uses plain text, fixed subject',()=>{const mail=buildEmail(validateContact(good).data);assert.equal(mail.subject,'New Nestkey Digital project enquiry');assert.ok(mail.text.includes(good.email));assert.ok(mail.text.includes(good.message));assert.equal(mail.html,undefined)});
+test('rate limit blocks sixth request',()=>{const l=createLimiter();for(let i=0;i<5;i++)assert.equal(l.allow('a',0),true);assert.equal(l.allow('a',1),false)});
+test('rate limit resets after window',()=>{const l=createLimiter({max:1,windowMs:10});assert.equal(l.allow('a',0),true);assert.equal(l.allow('a',1),false);assert.equal(l.allow('a',10),true)});
+test('separate clients have separate limits',()=>{const l=createLimiter({max:1});assert.equal(l.allow('a',0),true);assert.equal(l.allow('b',0),true)});
+test('bounded rate limit storage',()=>{const l=createLimiter({maxKeys:1});assert.equal(l.allow('a',0),true);assert.equal(l.allow('b',0),false)});
